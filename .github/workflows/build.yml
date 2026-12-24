@@ -12,10 +12,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.11.1
-      - run: unzip A16AR.zip
-      - run: gradle assembleDebug
-        working-directory: A16AR
+      - run: |
+          cd "$(dirname "$(find . -name settings.gradle.kts | head -1)")"
+          gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: A16AR-debug
-          path: A16AR/app/build/outputs/apk/debug/app-debug.apk
+          path: "**/app/build/outputs/apk/debug/app-debug.apk"
